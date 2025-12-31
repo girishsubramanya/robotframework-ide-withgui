@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQUIDE</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using a CDN for FontAwesome icons approximation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Menu Bar -->
+        <div class="top-menu">
+            <div class="logo">
+                <i class="fas fa-layer-group"></i> SQUIDE
+            </div>
+            <div class="menu-items">
+                <span>File</span>
+                <span>View</span>
+                <span>Run</span>
+                <span>Help</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search (Ctrl+F)">
+            </div>
+            <div class="window-controls">
+                <i class="fas fa-minus"></i>
+                <i class="far fa-square"></i>
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <!-- <div class="toolbar">
+             Not explicitly separate in screenshot, but integrated in other views.
+             Maybe the "Run", "Copy", "Paste" context menu is the main way,
+             or the buttons on the right panel.
+        </div> -->
+
+        <div class="main-layout">
+            <!-- Left Sidebar: File Tree -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-layer-group"></i>
+                    <div class="spacer"></div>
+                    <i class="fas fa-expand-alt"></i>
+                    <i class="fas fa-compress-alt"></i>
+                </div>
+                <div id="file-tree" class="tree-content"></div>
+            </div>
+
+            <!-- Middle: Editor Area -->
+            <div class="editor-area">
+                <div class="tabs-bar">
+                    <div class="tab active">
+                        <i class="fas fa-pen"></i>
+                        <span>Increasing values</span>
+                        <i class="fas fa-times close-tab"></i>
+                    </div>
+                </div>
+
+                <div class="breadcrumb">
+                    <span>Math operations.robot</span> <i class="fas fa-chevron-right"></i> <span>Increasing values</span>
+                </div>
+
+                <div class="editor-container" id="editor-container">
+                    <!-- Table content will be injected here -->
+                </div>
+            </div>
+
+            <!-- Right Sidebar: Details -->
+            <div class="right-sidebar">
+                <div class="right-tabs">
+                    <div class="right-tab">Suite</div>
+                    <div class="right-tab active">Testcase</div>
+                </div>
+                <div class="right-content">
+                    <div class="details-header">
+                        <h4>Increasing values</h4>
+                    </div>
+                    <div class="tags-row">
+                        <span class="tag"><i class="fas fa-tag"></i> Beta</span>
+                        <span class="tag"><i class="fas fa-tag"></i> Charlie</span>
+                        <span class="tag"><i class="fas fa-tag"></i> Delta</span>
+                        <span class="tag"><i class="fas fa-tag"></i> Alpha</span>
+                        <button class="add-tag-btn">+</button>
+                    </div>
+
+                    <div class="section-title">Documentation</div>
+                    <div class="documentation-text">
+                        The Increasing Values test case is designed to ensure that mathematical operations perform correctly when applied to a progressively growing set of inputs. As numbers increase, computational efficiency, precision, and stability must remain consistent. This test examines various operations such as addition, multiplication, division, and exponentiation to confirm that results align with expected mathematical principles.
+                        <br><br>
+                        By systematically applying operations to sequentially larger values, potentia...
+                    </div>
+
+                    <div class="section-title">Configuration <i class="fas fa-wrench" style="float:right"></i></div>
+                    <div class="configuration-list">
+                        <div class="config-item">
+                            <span class="label">Template</span>
+                            <span class="value">-</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="label">Timeout</span>
+                            <span class="value">-</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="label">Setup</span>
+                            <span class="value">-</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="label">Teardown</span>
+                            <span class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-logo">
+                    <div class="big-logo">
+                        <i class="fas fa-layer-group"></i> SQUIDE
+                    </div>
+                    <div class="version-info">
+                        Version Beta 1.3.0<br>
+                        <span style="font-size: 10px; opacity: 0.7;">Application look might differ with final version</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Status Bar -->
+        <div class="status-bar">
+            <span>Runner</span>
+            <span>Errors <span class="badge">7</span></span>
+            <span class="spacer"></span>
+            <i class="fas fa-angle-double-up"></i> Open panel
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu">
+        <div class="menu-item"><i class="fas fa-play"></i> Run</div>
+        <div class="separator"></div>
+        <div class="menu-item"><i class="far fa-copy"></i> Copy</div>
+        <div class="menu-item"><i class="far fa-paste"></i> Paste</div>
+        <div class="separator"></div>
+        <div class="menu-item">Open</div>
+        <div class="menu-item">Open with explorer</div>
+        <div class="menu-item">Rename</div>
+        <div class="menu-item has-submenu">Reload <i class="fas fa-chevron-right"></i></div>
+        <div class="menu-item has-submenu">Convert to <i class="fas fa-chevron-right"></i></div>
+        <div class="menu-item">Delete</div>
+        <div class="separator"></div>
+        <div class="menu-item">Move up <span class="shortcut">Ctrl+↑</span></div>
+        <div class="menu-item">Move down <span class="shortcut">Ctrl+↓</span></div>
+        <div class="separator"></div>
+        <div class="menu-item has-submenu highlight-blue">
+            <i class="fas fa-plus"></i> Add <i class="fas fa-chevron-right"></i>
+            <div class="submenu">
+                <div class="menu-item"><i class="fas fa-file-invoice"></i> Suite</div>
+                <div class="menu-item"><i class="fas fa-tasks"></i> Task</div>
+                <div class="menu-item"><i class="fas fa-code-branch"></i> Resource</div>
+                <div class="menu-item highlight-blue"><i class="fas fa-cog"></i> Suite Initialization</div>
+                <div class="menu-item"><i class="fas fa-vial"></i> Testcase</div>
+                <div class="menu-item"><i class="fas fa-cube"></i> Keyword</div>
+                <div class="menu-item"><i class="fab fa-python"></i> Python library</div>
+                <div class="menu-item"><i class="far fa-file"></i> File</div>
+                <div class="menu-item"><i class="far fa-folder"></i> Directory</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
